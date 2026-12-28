@@ -1,8 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { maquette } from "../src/maquette.ts";
-import { papier } from "../src/papier.ts";
-import { illustre } from "../src/scene.ts";
 import { HOUSE, applyEvent, arrange, coverPosition, live, readSun, sky, weatherKind } from "../src/state.ts";
 
 test("le flux d'états ajoute, modifie et retire", () => {
@@ -35,7 +33,7 @@ test("le ciel est défini à toute hauteur du soleil", () => {
   for (const rising of [true, false])
     for (let e = -90; e <= 90; e++) {
       const s = sky(e, rising);
-      assert.ok([...s.top, ...s.bottom, s.dark, s.glow].every(Number.isFinite), `${e}`);
+      assert.ok([...s.top, ...s.bottom, s.dark].every(Number.isFinite), `${e}`);
     }
   assert.equal(sky(40, false).dark, 0);
   assert.equal(sky(-40, false).dark, 0.68);
@@ -77,11 +75,9 @@ test("une hauteur choisie pour le téléphone est respectée", () => {
   assert.equal(arrange(390, 110, [440, 300, 150], 210, 0).h, 110);
 });
 
-test("chaque style réagit aux mêmes entités", () => {
-  for (const scene of [illustre, maquette, papier]) {
-    const svg = scene();
-    for (const room of ["living_room", "kitchen", "bedroom", "entrance"]) assert.ok(svg.includes(`data-l="${room}"`), room);
-    for (const part of ['class="cur"', 'data-on="door"', 'class="sno"']) assert.ok(svg.includes(part), part);
-    assert.ok(!/undefined|NaN/.test(svg));
-  }
+test("le dessin contient les éléments que le header anime", () => {
+  const svg = maquette();
+  for (const room of ["living_room", "kitchen", "bedroom", "entrance"]) assert.ok(svg.includes(`data-l="${room}"`), room);
+  for (const part of ['class="cur"', 'data-on="door"', 'class="sno"']) assert.ok(svg.includes(part), part);
+  assert.ok(!/undefined|NaN/.test(svg));
 });

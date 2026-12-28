@@ -5,20 +5,16 @@ Header illustré et animé pour la page d'accueil d'un dashboard Home Assistant.
 ![Header de jour](docs/jour.png)
 ![Header de nuit](docs/nuit.png)
 
-Le header remplace la barre du haut du dashboard. Il montre une maison qui suit vos équipements :
+Le header remplace la barre du haut du dashboard. Il montre une maison en 3D qui suit vos équipements :
 
 - chaque fenêtre s'éclaire avec sa lampe ;
 - le volet descend sur la baie vitrée à sa vraie position ;
 - la porte s'ouvre avec son capteur ;
 - le ciel suit le soleil (`sun.sun`) et votre entité météo, avec pluie et neige.
 
-Trois dessins sont proposés avec l'option `style` : `illustre`, `maquette` et `papier`.
-
-![Les trois styles, de nuit](docs/styles.png)
-
 Il se replie en barre fine quand la page défile. Les onglets, la recherche, l'assistant, le menu et le mode édition restent ceux de Home Assistant.
 
-Testé avec Home Assistant 2026.2.3 et 2026.12.3.
+Testé avec Home Assistant 2026.2.3. La version 0.3.0 l'a aussi été avec 2026.12.3.
 
 ## Installation
 
@@ -46,7 +42,7 @@ Le header s'appelait **FVA Header** (dépôt `ha-project`), puis **HA Header Car
 2. Installez **HA Flexfr Dashboard Header** comme ci-dessus.
 3. Rechargez la page, ou fermez puis rouvrez l'application du téléphone.
 
-Le bloc `fva_header:` de votre dashboard reste le même.
+Le bloc `fva_header:` de votre dashboard reste le même. La maison est maintenant toujours en 3D : une ligne `style:` déjà présente est ignorée, vous pouvez la retirer.
 
 ## Configuration
 
@@ -55,7 +51,6 @@ Ouvrez votre dashboard, passez en mode édition, puis choisissez **menu à trois
 ```yaml
 fva_header:
   title: Home
-  style: illustre
   height: 130
   height_phone: 110
   weather: weather.maison
@@ -78,7 +73,6 @@ Toutes les options sont facultatives. `fva_header: {}` suffit pour afficher la m
 | `title` | titre du dashboard | Texte affiché à gauche |
 | `height` | `130` | Hauteur de l'illustration, de 80 à 260 px. Sur téléphone, jusqu'à 30 px s'ajoutent pour loger la maison sous le titre. L'illustration ne dépasse jamais 35 % de la hauteur de l'écran, ou 25 % sur un téléphone couché, avec un minimum de 80 px |
 | `height_phone` | | Hauteur sur téléphone, droit ou couché, de 80 à 260 px. Elle remplace `height` sur ces écrans et n'est pas agrandie |
-| `style` | `illustre` | Dessin de la maison : `illustre`, `maquette` (3D) ou `papier` (papier découpé) |
 | `collapse_on_scroll` | `true` | Repli en barre fine au défilement |
 | `animation` | `true` | `false` arrête toutes les animations |
 | `weather` | | Entité météo |

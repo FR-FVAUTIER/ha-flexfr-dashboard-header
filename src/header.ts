@@ -1,7 +1,5 @@
 import { maquette } from "./maquette.ts";
-import { papier } from "./papier.ts";
-import { illustre } from "./scene.ts";
-import { HOUSE, applyEvent, arrange, coverPosition, css, hex, live, mix, readSun, sky, weatherKind } from "./state.ts";
+import { HOUSE, applyEvent, arrange, coverPosition, css, live, mix, readSun, sky, weatherKind } from "./state.ts";
 import type { EntityEvent, RGB, States } from "./state.ts";
 
 type Room = "living_room" | "kitchen" | "bedroom" | "entrance";
@@ -9,7 +7,6 @@ interface Config {
   title?: string;
   height?: number;
   collapse_on_scroll?: boolean;
-  style?: string;
   height_phone?: number;
   animation?: boolean;
   weather?: string;
@@ -37,12 +34,10 @@ const TEXT = {
 };
 const words = (lang: string): (typeof TEXT)["fr"] => (lang.startsWith("fr") ? TEXT.fr : TEXT.en);
 const NIGHT: RGB = [13, 20, 58];
-const ORANGE: RGB = [255, 150, 90];
 const GREY: RGB = [92, 108, 128];
 const ROW = 64;
 const TABS = 48;
 const PHONE = 600;
-const SCENES: Record<string, () => string> = { illustre, maquette, papier };
 /** Barre d'état ou encoche du téléphone : le ciel passe dessous, pas les boutons. */
 const inset = (side: string): string => `var(--safe-area-inset-${side},0px)`;
 const TOP = inset("top");
@@ -68,7 +63,7 @@ svg{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--fva-h) + ${TO
 :host([phone]) .title{font-size:20px}:host([phone]) .sub{font-size:13px}
 :host([phone][fold][tabs]) .text{display:none}:host([phone][fold]) .row{justify-content:flex-end}:host([phone][fold]:not([tabs])) .row{justify-content:space-between}
 .pill.dot{width:36px;padding:0;justify-content:center;font-size:0;gap:0}.pill.dot::before{width:12px;height:12px;border-radius:6px}
-.li{transition:opacity .7s}.leaf{transition:transform .8s;transform-box:fill-box;transform-origin:0 50%}.cur{transition:transform 1.2s linear}
+.li{transition:opacity .7s}.cur{transition:transform 1.2s linear}
 .cl{animation:dr 90s linear infinite alternate}.cl:nth-child(2){animation-duration:130s;animation-direction:alternate-reverse}
 .rn{animation:rn .7s linear infinite}.sn{animation:sn 9s linear infinite}
 @keyframes dr{from{transform:translateX(-50px)}to{transform:translateX(70px)}}
@@ -109,8 +104,6 @@ class FvaHeader extends HTMLElement {
   private text = 0;
   private shown = "";
   private painted = "";
-  private fills: [Element, string, RGB][] = [];
-  private dressed = "";
   private measured = "";
   // Le repli anime la hauteur : seule une largeur qui change demande une nouvelle mise en page.
   private readonly resize = new ResizeObserver(() => {
@@ -123,7 +116,7 @@ class FvaHeader extends HTMLElement {
   constructor() {
     super();
     const s = this.attachShadow({ mode: "open" });
-    s.innerHTML = `<style>${STYLE}</style><svg></svg><div class="shade"></div><div class="row"><div class="text"><div class="title"></div><div class="sub"></div></div><button class="pill" hidden></button></div>`;
+    s.innerHTML = `<style>${STYLE}</style>${maquette()}<div class="shade"></div><div class="row"><div class="text"><div class="title"></div><div class="sub"></div></div><button class="pill" hidden></button></div>`;
     this.one(".pill").addEventListener("click", () =>
       this.dispatchEvent(new CustomEvent("hass-more-info", { bubbles: true, composed: true, detail: { entityId: this.config.door } })),
     );
@@ -152,30 +145,12 @@ class FvaHeader extends HTMLElement {
     if (key !== this.key) {
       this.key = key;
       this.config = config;
-      this.dress();
       if (this.isConnected) this.subscribe();
     }
     // Les boutons de la barre peuvent changer d'une vue à l'autre.
     const toolbar = this.root.shadowRoot!.querySelector(".toolbar");
     for (const e of toolbar?.children ?? []) this.resize.observe(e);
     this.layout();
-  }
-
-  /** Pose le dessin du style choisi. Un style inconnu donne le dessin par défaut. */
-  private dress(): void {
-    const style = Object.hasOwn(SCENES, this.config.style ?? "") ? this.config.style! : "illustre";
-    if (style === this.dressed) return;
-    this.dressed = style;
-    this.one("svg").outerHTML = SCENES[style]!();
-    // Les couleurs de jour sont lues une fois, puis mélangées à la nuit. Les intérieurs éclairés n'y passent pas.
-    this.fills = [...this.shadowRoot!.querySelectorAll('.land [fill^="#"],.land [stroke^="#"],pattern [stroke^="#"]')]
-      .filter((e) => !e.closest(".li"))
-      .flatMap((e) =>
-        ["fill", "stroke"].flatMap((a): [Element, string, RGB][] => {
-          const c = e.getAttribute(a);
-          return c?.startsWith("#") ? [[e, a, hex(c)]] : [];
-        }),
-      );
   }
 
   private one<T extends HTMLElement>(sel: string): T {
@@ -293,8 +268,6 @@ class FvaHeader extends HTMLElement {
     const w = W / scale;
     const end = HOUSE.left + HOUSE.width;
     this.one("svg").setAttribute("viewBox", `${x0} ${398 - tall / scale} ${w} ${tall / scale}`);
-    const stretch = Math.max(2.4, (880 - x0) / 1270, (x0 + w - 880) / 710);
-    this.each(".wide", (e) => e.setAttribute("transform", `translate(880 0) scale(${stretch.toFixed(2)} 1) translate(-880 0)`));
 
     // Le soleil passe dans le plus grand espace libre, sinon au-dessus de la baie vitrée.
     const beside = (h - 4) / HOUSE.height <= scale * 1.3;
@@ -366,13 +339,11 @@ class FvaHeader extends HTMLElement {
     const { dark } = sky(sun.elevation, sun.rising);
     this.each("[data-l]", (e) => {
       const room = e.dataset.l!;
-      const { g } = e.dataset;
-      const glow = g ? (g === "pos" ? pos / 100 : 1) : room === "living_room" ? (0.5 * pos) / 100 : 0.35;
+      const glow = e.dataset.g === "pos" ? pos / 100 : 1;
       e.style.opacity = String(on.has(room) ? (e.closest(".glow") ? dark * glow : 1) : 0);
     });
     this.each("[data-on=door]", (e) => (e.style.opacity = open ? "1" : "0"));
-    this.each(".leaf", (e) => (e.style.transform = open ? "scaleX(.24)" : "none"));
-    this.each(".cur", (e) => (e.style.transform = `translateY(${(-Number(e.dataset.h ?? 62) * pos) / 100}px)`));
+    this.each(".cur", (e) => (e.style.transform = `translateY(${(-Number(e.dataset.h) * pos) / 100}px)`));
   }
 
   /** Repeint ciel et paysage, seulement si quelque chose a bougé. */
@@ -380,14 +351,13 @@ class FvaHeader extends HTMLElement {
     const key = [elevation.toFixed(1), rising, progress.toFixed(3), kind].join();
     if (key === this.painted) return;
     this.painted = key;
-    const { top, bottom, dark, glow } = sky(elevation, rising);
+    const { top, bottom, dark } = sky(elevation, rising);
     const wet = { clear: 0, clouds: 0.25, rain: 0.62, snow: 0.62 }[kind];
     const grey = mix(GREY, NIGHT, dark);
     const skyTop = css(mix(top, grey, wet));
     this.each(".s0", (e) => (e.style.stopColor = skyTop));
     this.each(".s1", (e) => (e.style.stopColor = css(mix(bottom, mix([190, 204, 218], NIGHT, dark), wet))));
     this.root.style.setProperty("--fva-sky", skyTop);
-    for (const [e, a, c] of this.fills) e.setAttribute(a, css(mix(mix(mix(c, grey, wet * 0.25), ORANGE, glow * 0.14), NIGHT, dark)));
 
     const [from, to] = this.orbit;
     const x = (from + (to - from) * progress).toFixed(1);

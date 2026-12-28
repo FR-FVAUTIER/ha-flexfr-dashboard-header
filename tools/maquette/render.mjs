@@ -1,4 +1,4 @@
-// Calcule les images du style « maquette » et écrit src/maquette-images.ts.
+// Calcule les images de la maison et écrit src/maquette-images.ts.
 // Demande three et playwright (non installés par défaut) : npm i --no-save three@0.188 playwright && node tools/maquette/render.mjs
 import { buildSync } from "esbuild";
 import { writeFileSync } from "node:fs";
