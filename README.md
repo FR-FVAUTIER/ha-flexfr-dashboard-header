@@ -70,14 +70,14 @@ Le header s'appelait **FVA Header** (dépôt `ha-project`), puis **HA Header Car
 2. Installez **HA Flexfr Dashboard Header** comme ci-dessus.
 3. Rechargez la page, ou fermez puis rouvrez l'application du téléphone.
 
-Le bloc `fva_header:` de votre dashboard reste le même. La maison est maintenant toujours en 3D : une ligne `style:` déjà présente est ignorée, vous pouvez la retirer.
+Dans la configuration du dashboard, remplacez ensuite le mot `fva_header:` par `flexfr-dashboard-header:`. L'ancien nom n'est plus lu : sans ce changement, le header ne s'affiche pas. Le reste du bloc ne change pas. La maison est toujours en 3D : une ligne `style:` déjà présente est ignorée, vous pouvez la retirer.
 
 ## Configuration
 
-Ouvrez votre dashboard, passez en mode édition, puis choisissez **menu à trois points > Éditeur de configuration brute**. Ajoutez `fva_header:` tout en haut, au même niveau que `views:`, avec vos propres entités :
+Ouvrez votre dashboard, passez en mode édition, puis choisissez **menu à trois points > Éditeur de configuration brute**. Ajoutez `flexfr-dashboard-header:` tout en haut, au même niveau que `views:`, avec vos propres entités :
 
 ```yaml
-fva_header:
+flexfr-dashboard-header:
   title: Home
   height: 130
   height_phone: 110
@@ -94,7 +94,7 @@ views:
   # vos pages, inchangées
 ```
 
-Toutes les options sont facultatives. `fva_header: {}` suffit pour afficher la maison.
+Toutes les options sont facultatives. `flexfr-dashboard-header: {}` suffit pour afficher la maison.
 
 | Option | Défaut | Rôle |
 |---|---|---|
@@ -109,7 +109,7 @@ Toutes les options sont facultatives. `fva_header: {}` suffit pour afficher la m
 | `shutter` | | Volet de la baie vitrée. Sans position connue, il est dessiné ouvert ou fermé |
 | `door` | | Capteur de la porte d'entrée. Un clic sur la pastille ouvre son détail |
 
-Pour retirer le header, supprimez le bloc `fva_header:`.
+Pour retirer le header, supprimez le bloc `flexfr-dashboard-header:`.
 
 ## Limite connue
 
