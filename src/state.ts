@@ -69,21 +69,19 @@ export interface Sky {
   bottom: RGB;
   /** Obscurité du paysage, de 0 à 0,68. */
   dark: number;
-  /** Teinte du lever ou du coucher, de 0 à 1. */
-  glow: number;
 }
-type Key = [elevation: number, top: string, bottom: string, dark: number, glow: number];
+type Key = [elevation: number, top: string, bottom: string, dark: number];
 const RISING: Key[] = [
-  [-16, "#0a1230", "#2b3b75", 0.68, 0],
-  [-8, "#101b44", "#46528c", 0.6, 0],
-  [1, "#2b4c90", "#f3a77c", 0.24, 1],
-  [12, "#1f68ac", "#c3e6f6", 0, 0],
+  [-16, "#0a1230", "#2b3b75", 0.68],
+  [-8, "#101b44", "#46528c", 0.6],
+  [1, "#2b4c90", "#f3a77c", 0.24],
+  [12, "#1f68ac", "#c3e6f6", 0],
 ];
 const SETTING: Key[] = [
-  [-14, "#0a1230", "#2b3b75", 0.68, 0],
-  [-6, "#18214f", "#7a5a93", 0.56, 0.3],
-  [1, "#37407f", "#f58f5c", 0.32, 1],
-  [12, "#1f68ac", "#cdeaf5", 0, 0],
+  [-14, "#0a1230", "#2b3b75", 0.68],
+  [-6, "#18214f", "#7a5a93", 0.56],
+  [1, "#37407f", "#f58f5c", 0.32],
+  [12, "#1f68ac", "#cdeaf5", 0],
 ];
 export function sky(elevation: number, rising: boolean): Sky {
   const keys = rising ? RISING : SETTING;
@@ -95,7 +93,6 @@ export function sky(elevation: number, rising: boolean): Sky {
     top: mix(hex(a[1]), hex(b[1]), t),
     bottom: mix(hex(a[2]), hex(b[2]), t),
     dark: a[3] + (b[3] - a[3]) * t,
-    glow: a[4] + (b[4] - a[4]) * t,
   };
 }
 
