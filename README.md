@@ -2,15 +2,43 @@
 
 Header illustré et animé pour la page d'accueil d'un dashboard Home Assistant.
 
-![Header de jour](docs/jour.png)
-![Header de nuit](docs/nuit.png)
+De jour :
 
-Le header remplace la barre du haut du dashboard. Il montre une maison en 3D qui suit vos équipements :
+![Header de jour, volet à moitié ouvert et salon allumé](docs/jour.png)
 
-- chaque fenêtre s'éclaire avec sa lampe ;
-- le volet descend sur la baie vitrée à sa vraie position ;
-- la porte s'ouvre avec son capteur ;
-- le ciel suit le soleil (`sun.sun`) et votre entité météo, avec pluie et neige.
+De nuit, lampes allumées et porte ouverte :
+
+![Header de nuit, lampes allumées et porte ouverte](docs/nuit.png)
+
+Sous la pluie :
+
+![Header sous la pluie](docs/pluie.png)
+
+Sous la neige :
+
+![Header sous la neige](docs/neige.png)
+
+Sur téléphone :
+
+![Les quatre mêmes scènes sur téléphone](docs/telephone.png)
+
+Le header remplace la barre du haut du dashboard. Il montre une maison en 3D qui suit vos équipements.
+
+## Données affichées
+
+| Donnée | Entité | Dans le header |
+|---|---|---|
+| Date et heure | aucune | Sous le titre |
+| Température extérieure | `temperature` | Sous le titre, avec l'unité du capteur |
+| Lampes | `lights` | Chaque fenêtre s'éclaire avec sa lampe. Le nombre de lampes allumées s'affiche sous le titre |
+| Volet | `shutter` | Il descend sur la baie vitrée à sa vraie position |
+| Porte d'entrée | `door` | Elle s'ouvre sur le dessin, et une pastille indique « Porte ouverte » en rouge ou « Porte fermée » |
+| Soleil | `sun.sun`, lu automatiquement | Couleur du ciel, position du soleil ou de la lune, étoiles la nuit |
+| Météo | `weather` | Ciel dégagé, nuages, pluie ou neige |
+
+Quand la place manque, comme sur téléphone, la date puis le nombre de lampes disparaissent du sous-titre.
+
+Une entité absente ou indisponible n'affiche aucune valeur : son élément reste au repos.
 
 Il se replie en barre fine quand la page défile. Les onglets, la recherche, l'assistant, le menu et le mode édition restent ceux de Home Assistant.
 
@@ -80,8 +108,6 @@ Toutes les options sont facultatives. `fva_header: {}` suffit pour afficher la m
 | `lights` | | Lampes : `living_room`, `kitchen`, `bedroom`, `entrance` |
 | `shutter` | | Volet de la baie vitrée. Sans position connue, il est dessiné ouvert ou fermé |
 | `door` | | Capteur de la porte d'entrée. Un clic sur la pastille ouvre son détail |
-
-Une entité absente ou indisponible n'affiche aucune valeur : son élément reste au repos.
 
 Pour retirer le header, supprimez le bloc `fva_header:`.
 
