@@ -23,7 +23,7 @@ interface Hass {
   };
 }
 interface HuiRoot extends HTMLElement {
-  lovelace?: { editMode: boolean; config: { title?: string; flexfr_header?: Config; fva_header?: Config; views: { title?: string; subview?: boolean }[] } };
+  lovelace?: { editMode: boolean; config: { title?: string; "flexfr-dashboard-header"?: Config; views: { title?: string; subview?: boolean }[] } };
   _curView?: number | string;
   requestUpdate(): void;
 }
@@ -35,6 +35,8 @@ const TEXT = {
 const words = (lang: string): (typeof TEXT)["fr"] => (lang.startsWith("fr") ? TEXT.fr : TEXT.en);
 const NIGHT: RGB = [13, 20, 58];
 const GREY: RGB = [92, 108, 128];
+/** Nom du bloc dans la configuration du dashboard, et de l'élément posé dans la page. */
+const NAME = "flexfr-dashboard-header";
 const ROW = 64;
 const TABS = 48;
 const PHONE = 600;
@@ -184,7 +186,7 @@ class FlexfrHeader extends HTMLElement {
         off = u;
         if (!active) void u().catch(() => undefined);
       })
-      .catch((err: unknown) => console.error("flexfr-header : abonnement aux entités refusé", err));
+      .catch((err: unknown) => console.error(`${NAME} : abonnement aux entités refusé`, err));
   }
 
   private fold(relayout = true): void {
@@ -389,9 +391,8 @@ function sync(root: HuiRoot): void {
   const shadow = root.shadowRoot;
   const bar = shadow?.querySelector(".header");
   if (!shadow || !bar || !root.lovelace) return;
-  // `fva_header` : nom du bloc avant la version 0.5.0.
-  const config = root.lovelace.config.flexfr_header ?? root.lovelace.config.fva_header;
-  let el = bar.querySelector<FlexfrHeader>("flexfr-header");
+  const config = root.lovelace.config[NAME];
+  let el = bar.querySelector<FlexfrHeader>(NAME);
   if (!config || root.lovelace.editMode) {
     if (!el) return;
     el.remove();
@@ -407,7 +408,7 @@ function sync(root: HuiRoot): void {
   }
   root.setAttribute("flexfr", "");
   if (!el) {
-    el = document.createElement("flexfr-header") as FlexfrHeader;
+    el = document.createElement(NAME) as FlexfrHeader;
     el.root = root;
     bar.prepend(el);
   }
@@ -415,7 +416,7 @@ function sync(root: HuiRoot): void {
 }
 
 async function start(): Promise<void> {
-  customElements.define("flexfr-header", FlexfrHeader);
+  customElements.define(NAME, FlexfrHeader);
   await customElements.whenDefined("hui-root");
   const proto = customElements.get("hui-root")!.prototype as { updated?(c: unknown): void };
   const updated = proto.updated;
@@ -424,7 +425,7 @@ async function start(): Promise<void> {
     try {
       sync(this);
     } catch (err) {
-      console.error("flexfr-header", err);
+      console.error(NAME, err);
     }
   };
   // Un dashboard déjà affiché au chargement du fichier est à rafraîchir une fois.
@@ -432,4 +433,4 @@ async function start(): Promise<void> {
   const main = deep(deep(document, "home-assistant")?.shadowRoot, "home-assistant-main")?.shadowRoot;
   (deep(deep(main, "ha-panel-lovelace")?.shadowRoot, "hui-root") as HuiRoot | null | undefined)?.requestUpdate();
 }
-if (!customElements.get("flexfr-header")) void start();
+if (!customElements.get(NAME)) void start();
