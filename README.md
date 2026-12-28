@@ -24,6 +24,10 @@ Sur téléphone :
 
 Le header remplace la barre du haut du dashboard. Il montre une maison en 3D qui suit vos équipements.
 
+Il se replie en barre fine quand la page défile. Les onglets, la recherche, l'assistant, le menu et le mode édition restent ceux de Home Assistant.
+
+Testé avec Home Assistant 2026.2.3. La version 0.3.0 l'a aussi été avec 2026.12.3.
+
 ## Données affichées
 
 | Donnée | Entité | Dans le header |
@@ -39,10 +43,6 @@ Le header remplace la barre du haut du dashboard. Il montre une maison en 3D qui
 Quand la place manque, comme sur téléphone, la date puis le nombre de lampes disparaissent du sous-titre.
 
 Une entité absente ou indisponible n'affiche aucune valeur : son élément reste au repos.
-
-Il se replie en barre fine quand la page défile. Les onglets, la recherche, l'assistant, le menu et le mode édition restent ceux de Home Assistant.
-
-Testé avec Home Assistant 2026.2.3. La version 0.3.0 l'a aussi été avec 2026.12.3.
 
 ## Installation
 
