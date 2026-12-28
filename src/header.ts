@@ -23,7 +23,7 @@ interface Hass {
   };
 }
 interface HuiRoot extends HTMLElement {
-  lovelace?: { editMode: boolean; config: { title?: string; fva_header?: Config; views: { title?: string; subview?: boolean }[] } };
+  lovelace?: { editMode: boolean; config: { title?: string; flexfr_header?: Config; fva_header?: Config; views: { title?: string; subview?: boolean }[] } };
   _curView?: number | string;
   requestUpdate(): void;
 }
@@ -45,13 +45,13 @@ const TOP = inset("top");
 const hassOf = (): Hass | undefined => (document.querySelector("home-assistant") as (HTMLElement & { hass?: Hass }) | null)?.hass;
 
 const STYLE = `
-:host{display:block;position:relative;height:calc(var(--fva-h) + ${TOP});overflow:hidden;color:#fff;background:var(--fva-sky,#1f68ac);transition:height .28s ease;font-family:var(--ha-font-family-body,Roboto,sans-serif)}
+:host{display:block;position:relative;height:calc(var(--flexfr-h) + ${TOP});overflow:hidden;color:#fff;background:var(--flexfr-sky,#1f68ac);transition:height .28s ease;font-family:var(--ha-font-family-body,Roboto,sans-serif)}
 :host([fold]){height:calc(${ROW}px + ${TOP})}
-svg{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--fva-h) + ${TOP});display:block;transition:opacity .22s}
+svg{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--flexfr-h) + ${TOP});display:block;transition:opacity .22s}
 :host([fold]) svg{opacity:0}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,#0a123070,#0a123000 min(46%,520px));pointer-events:none}
 :host([phone]) .shade{background:linear-gradient(#0a123066,#0a123000 70px)}
-.row{position:absolute;top:${TOP};left:var(--fva-l,18px);right:var(--fva-r,14px);height:${ROW}px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.row{position:absolute;top:${TOP};left:var(--flexfr-l,18px);right:var(--flexfr-r,14px);height:${ROW}px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .text{min-width:0;text-shadow:0 1px 5px #0a123080}
 .title{font-size:24px;line-height:1.15;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{font-size:14.5px;line-height:1.3;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -75,24 +75,24 @@ svg{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--fva-h) + ${TO
 /** Réglages posés sur la barre native : ses boutons et ses onglets restent ceux de Home Assistant. */
 // `!important` : un autre module de header installé à côté efface --header-height à chaque changement de vue.
 const ROOT_STYLE = `
-:host([fva]){--header-height:var(--fva-bar)!important}
-:host([fva]) .header{background:none;backdrop-filter:none;padding:0;width:var(--ha-top-app-bar-width,var(--mdc-top-app-bar-width,100%))}
-:host([fva]) .toolbar{position:absolute;top:${TOP};left:0;right:0;height:${ROW}px;padding:0 calc(12px + ${inset("right")}) 0 12px;border:0;color:#fff;pointer-events:none;justify-content:space-between}
-:host([fva]) .narrow .toolbar{padding:0 calc(4px + ${inset("right")}) 0 calc(4px + ${inset("left")})}
-:host([fva]) .toolbar>*{pointer-events:auto}
-:host([fva]) .main-title{visibility:hidden;pointer-events:none}
-:host([fva]) .action-items{margin-inline-start:auto;gap:8px;--ha-icon-button-size:42px;--mdc-icon-button-size:42px}
-:host([fva]) .action-items ha-icon-button{border-radius:50%;background:#0c1738c0}
-:host([fva]) ha-tab-group{position:absolute;top:var(--fva-h);left:0;right:0;height:${TABS}px;background:var(--card-background-color);color:var(--primary-text-color);border-bottom:1px solid var(--divider-color);box-sizing:border-box;--ha-tab-active-text-color:var(--primary-text-color);--ha-tab-indicator-color:var(--primary-color);padding-right:${inset("right")};transition:top .28s ease}
-:host([fva]) .narrow ha-tab-group{padding-left:${inset("left")}}
-:host([fva]) ha-tab-group::part(scroll-button){background:var(--card-background-color);box-shadow:inset 0 -1px var(--divider-color)}
-:host([fva]) ha-tab-group-tab{--ha-tab-group-tab-height:${TABS}px}
-:host([fva][fva-fold]) ha-tab-group{padding:0!important;top:8px;left:var(--fva-tl,160px);right:var(--fva-tr,220px);background:none;border:0;color:#fff;--ha-tab-active-text-color:#fff;--ha-tab-indicator-color:#fff;transition:none}
-:host([fva][fva-fold]) ha-tab-group::part(scroll-button){background:var(--fva-sky);box-shadow:none}
-@media(pointer:coarse){:host([fva]) ha-tab-group::part(scroll-button){display:none}}
-@media(prefers-reduced-motion:reduce){:host([fva]) ha-tab-group{transition:none}}`;
+:host([flexfr]){--header-height:var(--flexfr-bar)!important}
+:host([flexfr]) .header{background:none;backdrop-filter:none;padding:0;width:var(--ha-top-app-bar-width,var(--mdc-top-app-bar-width,100%))}
+:host([flexfr]) .toolbar{position:absolute;top:${TOP};left:0;right:0;height:${ROW}px;padding:0 calc(12px + ${inset("right")}) 0 12px;border:0;color:#fff;pointer-events:none;justify-content:space-between}
+:host([flexfr]) .narrow .toolbar{padding:0 calc(4px + ${inset("right")}) 0 calc(4px + ${inset("left")})}
+:host([flexfr]) .toolbar>*{pointer-events:auto}
+:host([flexfr]) .main-title{visibility:hidden;pointer-events:none}
+:host([flexfr]) .action-items{margin-inline-start:auto;gap:8px;--ha-icon-button-size:42px;--mdc-icon-button-size:42px}
+:host([flexfr]) .action-items ha-icon-button{border-radius:50%;background:#0c1738c0}
+:host([flexfr]) ha-tab-group{position:absolute;top:var(--flexfr-h);left:0;right:0;height:${TABS}px;background:var(--card-background-color);color:var(--primary-text-color);border-bottom:1px solid var(--divider-color);box-sizing:border-box;--ha-tab-active-text-color:var(--primary-text-color);--ha-tab-indicator-color:var(--primary-color);padding-right:${inset("right")};transition:top .28s ease}
+:host([flexfr]) .narrow ha-tab-group{padding-left:${inset("left")}}
+:host([flexfr]) ha-tab-group::part(scroll-button){background:var(--card-background-color);box-shadow:inset 0 -1px var(--divider-color)}
+:host([flexfr]) ha-tab-group-tab{--ha-tab-group-tab-height:${TABS}px}
+:host([flexfr][flexfr-fold]) ha-tab-group{padding:0!important;top:8px;left:var(--flexfr-tl,160px);right:var(--flexfr-tr,220px);background:none;border:0;color:#fff;--ha-tab-active-text-color:#fff;--ha-tab-indicator-color:#fff;transition:none}
+:host([flexfr][flexfr-fold]) ha-tab-group::part(scroll-button){background:var(--flexfr-sky);box-shadow:none}
+@media(pointer:coarse){:host([flexfr]) ha-tab-group::part(scroll-button){display:none}}
+@media(prefers-reduced-motion:reduce){:host([flexfr]) ha-tab-group{transition:none}}`;
 
-class FvaHeader extends HTMLElement {
+class FlexfrHeader extends HTMLElement {
   root!: HuiRoot;
   private config: Config = {};
   private key = "";
@@ -184,14 +184,14 @@ class FvaHeader extends HTMLElement {
         off = u;
         if (!active) void u().catch(() => undefined);
       })
-      .catch((err: unknown) => console.error("fva-header : abonnement aux entités refusé", err));
+      .catch((err: unknown) => console.error("flexfr-header : abonnement aux entités refusé", err));
   }
 
   private fold(relayout = true): void {
     const on = this.config.collapse_on_scroll !== false && window.scrollY > 24;
     if (on === this.hasAttribute("fold")) return;
     this.toggleAttribute("fold", on);
-    this.root.toggleAttribute("fva-fold", on);
+    this.root.toggleAttribute("flexfr-fold", on);
     // Déplié, la pastille peut retrouver son texte : la mise en page est à refaire.
     if (relayout) on ? this.place() : this.layout();
   }
@@ -217,8 +217,8 @@ class FvaHeader extends HTMLElement {
     const pill = this.one(".pill");
     if (this.hasAttribute("fold")) pill.classList.toggle("dot", W < 900 || pill.classList.contains("dot"));
     const title = this.hasAttribute("phone") ? left : left + this.one(".title").scrollWidth + 12;
-    this.root.style.setProperty("--fva-tl", `${title}px`);
-    this.root.style.setProperty("--fva-tr", `${W - right + (pill.hidden ? 0 : pill.offsetWidth + 8)}px`);
+    this.root.style.setProperty("--flexfr-tl", `${title}px`);
+    this.root.style.setProperty("--flexfr-tr", `${W - right + (pill.hidden ? 0 : pill.offsetWidth + 8)}px`);
   }
 
   /** Répartit titre, pastille et maison dans la place disponible. */
@@ -234,8 +234,8 @@ class FvaHeader extends HTMLElement {
     this.fold(false);
 
     const { left, right } = this.edges();
-    this.style.setProperty("--fva-l", `${left}px`);
-    this.style.setProperty("--fva-r", `${W - right}px`);
+    this.style.setProperty("--flexfr-l", `${left}px`);
+    this.style.setProperty("--flexfr-r", `${W - right}px`);
 
     const folded = this.hasAttribute("fold");
     this.removeAttribute("fold");
@@ -278,8 +278,8 @@ class FvaHeader extends HTMLElement {
     const [a, b] = gaps[0]![1] - gaps[0]![0] > gaps[1]![1] - gaps[1]![0] ? gaps[0]! : gaps[1]!;
     this.orbit = b - a > 60 ? [Math.max(a, b - 700), b] : [925, 1080];
 
-    this.root.style.setProperty("--fva-h", `${h}px`);
-    this.root.style.setProperty("--fva-bar", `${h + tabs}px`);
+    this.root.style.setProperty("--flexfr-h", `${h}px`);
+    this.root.style.setProperty("--flexfr-bar", `${h + tabs}px`);
     this.painted = "";
     this.draw();
     this.place();
@@ -357,7 +357,7 @@ class FvaHeader extends HTMLElement {
     const skyTop = css(mix(top, grey, wet));
     this.each(".s0", (e) => (e.style.stopColor = skyTop));
     this.each(".s1", (e) => (e.style.stopColor = css(mix(bottom, mix([190, 204, 218], NIGHT, dark), wet))));
-    this.root.style.setProperty("--fva-sky", skyTop);
+    this.root.style.setProperty("--flexfr-sky", skyTop);
 
     const [from, to] = this.orbit;
     const x = (from + (to - from) * progress).toFixed(1);
@@ -389,24 +389,25 @@ function sync(root: HuiRoot): void {
   const shadow = root.shadowRoot;
   const bar = shadow?.querySelector(".header");
   if (!shadow || !bar || !root.lovelace) return;
-  const config = root.lovelace.config.fva_header;
-  let el = bar.querySelector<FvaHeader>("fva-header");
+  // `fva_header` : nom du bloc avant la version 0.5.0.
+  const config = root.lovelace.config.flexfr_header ?? root.lovelace.config.fva_header;
+  let el = bar.querySelector<FlexfrHeader>("flexfr-header");
   if (!config || root.lovelace.editMode) {
     if (!el) return;
     el.remove();
-    for (const a of ["fva", "fva-fold"]) root.removeAttribute(a);
-    for (const p of ["--fva-h", "--fva-bar", "--fva-sky", "--fva-tl", "--fva-tr"]) root.style.removeProperty(p);
+    for (const a of ["flexfr", "flexfr-fold"]) root.removeAttribute(a);
+    for (const p of ["--flexfr-h", "--flexfr-bar", "--flexfr-sky", "--flexfr-tl", "--flexfr-tr"]) root.style.removeProperty(p);
     return;
   }
-  if (!shadow.querySelector("#fva-style")) {
+  if (!shadow.querySelector("#flexfr-style")) {
     const style = document.createElement("style");
-    style.id = "fva-style";
+    style.id = "flexfr-style";
     style.textContent = ROOT_STYLE;
     shadow.append(style);
   }
-  root.setAttribute("fva", "");
+  root.setAttribute("flexfr", "");
   if (!el) {
-    el = document.createElement("fva-header") as FvaHeader;
+    el = document.createElement("flexfr-header") as FlexfrHeader;
     el.root = root;
     bar.prepend(el);
   }
@@ -414,7 +415,7 @@ function sync(root: HuiRoot): void {
 }
 
 async function start(): Promise<void> {
-  customElements.define("fva-header", FvaHeader);
+  customElements.define("flexfr-header", FlexfrHeader);
   await customElements.whenDefined("hui-root");
   const proto = customElements.get("hui-root")!.prototype as { updated?(c: unknown): void };
   const updated = proto.updated;
@@ -423,7 +424,7 @@ async function start(): Promise<void> {
     try {
       sync(this);
     } catch (err) {
-      console.error("fva-header", err);
+      console.error("flexfr-header", err);
     }
   };
   // Un dashboard déjà affiché au chargement du fichier est à rafraîchir une fois.
@@ -431,4 +432,4 @@ async function start(): Promise<void> {
   const main = deep(deep(document, "home-assistant")?.shadowRoot, "home-assistant-main")?.shadowRoot;
   (deep(deep(main, "ha-panel-lovelace")?.shadowRoot, "hui-root") as HuiRoot | null | undefined)?.requestUpdate();
 }
-if (!customElements.get("fva-header")) void start();
+if (!customElements.get("flexfr-header")) void start();
